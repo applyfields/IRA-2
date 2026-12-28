@@ -199,7 +199,7 @@ export const GALLERY_UPDATES = [
     location: 'IRA Golden Palms, Anandapuram',
     date: 'Recent Site Update',
     category: 'Infrastructure',
-    image: 'https://images.unsplash.com/photo-1541888946425-d0fbb186156a?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Customer Site Visit & Plot Demarcation',
