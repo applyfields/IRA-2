@@ -69,7 +69,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           <div className="bg-white border border-[#D9D2C6] p-6 mb-12 shadow-xs space-y-6">
             {/* Status Tabs (Primary segregation required by client: Ongoing vs Completed) */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D9D2C6]/60 pb-5">
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs uppercase tracking-widest text-[#77736C] font-semibold mr-2">
                   PROJECT STATUS:
                 </span>
