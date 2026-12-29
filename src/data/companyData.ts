@@ -29,7 +29,7 @@ export const FOUNDERS = [
     qualification: 'MBA in Marketing & Finance',
     experience: '~14 Years in Real-Estate Marketing & Entrepreneurship',
     bio: 'Mr. Ravi Ponduru holds an MBA in Marketing & Finance and brings approximately 14 years of rich, hands-on experience in the real-estate sector. A visionary entrepreneur with successful ventures in travels, fitness, and the restaurant industry, he guides IRA Promoters with strategic market acumen, financial discipline, and a customer-first philosophy.',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+    image: '/assets/images/founder-ravi-ponduru.jpg',
     specialties: ['Market Strategy', 'Financial Planning', 'Investor Relations', 'Strategic Land Acquisition'],
   },
   {
@@ -38,7 +38,7 @@ export const FOUNDERS = [
     qualification: 'B.Sc. Computers Graduate',
     experience: 'Real-Estate Marketing, Administration & Client Relations',
     bio: 'Ms. Sudha Lalitha Pudipeddi is a B.Sc. Computers graduate with seasoned expertise in real-estate marketing, general administration, team leadership, and client relationship management. After a 6-year career break dedicated to family and children, she resumed her professional journey as an Administrative Officer and honed her real-estate marketing craft with reputed firms including Swathi Promoters, Prakruti, and SSR Developers before co-founding IRA Promoters. She has driven the company’s operations and client trust for over 3 years.',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+    image: '/assets/images/founder-sudha-lalitha.jpg',
     specialties: ['Client Relationship', 'Documentation & Compliance', 'Operations Management', 'Customer Guidance'],
   },
 ];
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
       '24/7 Gated Security & Perimeter Compound Wall',
       'Immediate Spot Registration Available',
     ],
-    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/images/site-entrance-gate.jpg',
     layoutSpecs: {
       roadWidth: '40ft & 33ft BT Roads',
       waterElectricity: 'Piped Water Supply & Dedicated Transformer',
@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
       'Solar Powered Street Lighting',
       'High Long-Term Capital Appreciation Potential',
     ],
-    image: 'https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/images/farmland-plantation.jpg',
     layoutSpecs: {
       roadWidth: '33ft Wide Metal Roads',
       waterElectricity: 'Continuous Solar Pump & Water Lines',
@@ -199,21 +199,21 @@ export const GALLERY_UPDATES = [
     location: 'IRA Golden Palms, Anandapuram',
     date: 'Recent Site Update',
     category: 'Infrastructure',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/images/site-blacktop-road.jpg',
   },
   {
     title: 'Customer Site Visit & Plot Demarcation',
     location: 'PM Palem & Madhurawada Vicinity',
     date: 'Weekend Site Visit',
     category: 'Site Visit',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/images/site-entrance-avenue.jpg',
   },
   {
     title: 'Avenue Plantation & Green Landscaping Work',
     location: 'IRA Green Meadows, Bhogapuram Belt',
     date: 'Landscape Progress',
     category: 'Development',
-    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/images/farmland-plantation.jpg',
   },
   {
     title: 'Overhead Water Tank & Transformer Commissioning',
