@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { IntroLoader } from './components/IntroLoader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
@@ -71,6 +72,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#20252B] selection:bg-[#C59B4E] selection:text-[#14263D] relative">
+      {/* Animated logo intro shown when the site opens */}
+      <IntroLoader />
+
       {/* Real-time Golden Reading & Scroll Progress Bar */}
       <ScrollProgressBar />
 
@@ -79,7 +83,6 @@ export default function App() {
 
       {/* Top Fixed Masthead Navigation with Active Section Reflection */}
       <Navbar
-        onOpenSiteVisit={() => handleOpenSiteVisit()}
         onNavigate={handleNavigate}
         currentSection={currentSection}
       />

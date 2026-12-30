@@ -9,12 +9,11 @@ import { buildWhatsAppLink } from '../utils/architecture';
 import { Phone, MessageCircle, Menu, X, Clock, MapPin } from 'lucide-react';
 
 interface NavbarProps {
-  onOpenSiteVisit: () => void;
   onNavigate?: (sectionId: string, sectionName?: string) => void;
   currentSection?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenSiteVisit, onNavigate, currentSection }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentSection }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
 
@@ -177,26 +176,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSiteVisit, onNavigate, cur
           })}
         </nav>
 
-        {/* Quick Action CTAs - Curved & Dark Green WhatsApp */}
-        <div className="hidden md:flex items-center space-x-3">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#075E54] text-white font-sans-arch text-xs font-semibold uppercase tracking-[0.12em] px-4 py-3 flex items-center space-x-2 hover:bg-[#054c44] transition-colors shadow-xs cursor-pointer rounded-lg"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp Us</span>
-          </a>
-
-          <button
-            onClick={onOpenSiteVisit}
-            className="bg-[#14263D] text-[#FDFBF7] font-sans-arch text-xs font-medium uppercase tracking-[0.14em] px-5 py-3 border border-[#14263D] hover:bg-[#1A304D] hover:border-[#C59B4E] transition-all cursor-pointer shadow-xs rounded-lg"
-          >
-            Schedule Site Visit
-          </button>
-        </div>
-
         {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -231,23 +210,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSiteVisit, onNavigate, cur
             })}
           </nav>
 
-          <div className="pt-2 space-y-3">
+          <div className="pt-2">
             <a
               href={`tel:${COMPANY_DETAILS.phone1}`}
               className="w-full bg-[#14263D] text-white py-3 font-sans-arch text-xs uppercase tracking-widest flex items-center justify-center space-x-2 rounded-lg"
             >
               <Phone className="w-4 h-4 text-[#C59B4E]" />
               <span>Call: +91 {COMPANY_DETAILS.phone1}</span>
-            </a>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full bg-[#075E54] text-white py-3 font-sans-arch text-xs uppercase tracking-widest flex items-center justify-center space-x-2 font-semibold rounded-lg"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Us: {COMPANY_DETAILS.whatsappNumber}</span>
             </a>
           </div>
         </div>
