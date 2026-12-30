@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { BusinessSchema } from './components/BusinessSchema';
 import { IntroLoader } from './components/IntroLoader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -72,6 +73,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#20252B] selection:bg-[#C59B4E] selection:text-[#14263D] relative">
+      <BusinessSchema />
+
       {/* Animated logo intro shown when the site opens */}
       <IntroLoader />
 

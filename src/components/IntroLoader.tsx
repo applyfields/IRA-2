@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LOGO_PATHS } from '../data/logoPaths';
 
 const NAVY = '#0F2A43';
@@ -28,19 +28,29 @@ export const IntroLoader: React.FC = () => {
   const [done, setDone] = useState(false);
   const [skipped, setSkipped] = useState(false);
   const [locked, setLocked] = useState(true);
+  const introRef = useRef<HTMLDivElement>(null);
+
+  // The prerendered intro starts before React loads; on a slow connection it may already be over.
+  useEffect(() => {
+    const zoom = introRef.current
+      ?.getAnimations({ subtree: true })
+      .find((a) => (a as CSSAnimation).animationName === 'intro-zoom');
+    if (zoom?.playState === 'finished') setDone(true);
+  }, []);
 
   useEffect(() => {
-    if (!locked) return;
+    if (!locked || done) return;
     document.documentElement.style.overflow = 'hidden';
     return () => {
       document.documentElement.style.overflow = '';
     };
-  }, [locked]);
+  }, [locked, done]);
 
   if (done) return null;
 
   return (
     <div
+      ref={introRef}
       className={`intro ${skipped ? 'intro-skipped' : ''}`}
       aria-hidden="true"
       onClick={() => {

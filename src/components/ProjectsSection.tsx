@@ -15,7 +15,6 @@ import {
   Eye,
   ArrowUpRight,
   Search,
-  Filter,
 } from 'lucide-react';
 
 interface ProjectsSectionProps {
@@ -27,7 +26,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onSelectProject,
   onOpenSiteVisit,
 }) => {
-  const [statusFilter, setStatusFilter] = useState<'All' | 'Ongoing' | 'Completed'>('All');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -39,7 +37,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     'Residential Layout',
   ];
 
-  const filteredProjects = filterProjects(PROJECTS, statusFilter, categoryFilter, searchQuery);
+  const filteredProjects = filterProjects(PROJECTS, 'All', categoryFilter, searchQuery);
 
   return (
     <section id="projects" className="py-24 lg:py-32 bg-[#F8F5EE] border-b border-[#D9D2C6]">
@@ -52,7 +50,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <div>
                 <span className="label-caps text-[#77736C]">PORTFOLIO &bull; ONGOING &amp; COMPLETED VENTURES</span>
                 <h2 className="font-serif-arch text-3xl sm:text-5xl text-[#0A192F] mt-1 font-bold">
-                  Carefully Selected Properties.
+                  Open Plots, Farmland &amp; Flats in Visakhapatnam.
                 </h2>
               </div>
             </div>
@@ -66,35 +64,36 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
         {/* Filter Controls Bar */}
         <AnimatedSection delay={100}>
-          <div className="bg-white border border-[#D9D2C6] p-6 mb-12 shadow-xs space-y-6">
-            {/* Status Tabs (Primary segregation required by client: Ongoing vs Completed) */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D9D2C6]/60 pb-5">
+          <div className="bg-white border border-[#D9D2C6] p-6 mb-12 shadow-xs">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              {/* Category Pills */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs uppercase tracking-widest text-[#77736C] font-semibold mr-2">
-                  PROJECT STATUS:
+                <span className="text-[11px] uppercase tracking-wider text-[#77736C] font-semibold mr-2">
+                  PROPERTY TYPE:
                 </span>
-                {(['All', 'Ongoing', 'Completed'] as const).map((status) => {
-                  const isActive = statusFilter === status;
+                {categories.map((cat) => {
+                  const isSelected = categoryFilter === cat;
                   return (
                     <button
-                      key={status}
-                      onClick={() => setStatusFilter(status)}
-                      className={`px-4 py-2 font-sans-arch text-xs uppercase tracking-widest cursor-pointer transition-all border ${
-                        isActive
-                          ? 'bg-[#14263D] text-[#FDFBF7] border-[#14263D] font-semibold'
-                          : 'bg-[#F8F5EE] text-[#14263D] border-[#D9D2C6] hover:border-[#C59B4E]'
+                      key={cat}
+                      onClick={() => setCategoryFilter(cat)}
+                      className={`px-3 py-1.5 text-[11px] font-sans-arch uppercase tracking-wider transition-colors cursor-pointer border ${
+                        isSelected
+                          ? 'bg-[#C59B4E] text-[#14263D] border-[#C59B4E] font-semibold'
+                          : 'bg-white text-[#77736C] border-[#D9D2C6] hover:text-[#14263D] hover:border-[#77736C]'
                       }`}
                     >
-                      {status === 'All' ? 'All Projects' : `${status} Projects`}
+                      {cat}
                     </button>
                   );
                 })}
               </div>
 
               {/* Search Box */}
-              <div className="w-full sm:w-72 relative">
+              <div className="w-full lg:w-72 shrink-0 relative">
                 <input
                   type="text"
+                  aria-label="Search projects"
                   placeholder="Search by location, venture, type..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -102,29 +101,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 />
                 <Search className="w-4 h-4 text-[#77736C] absolute right-3 top-2.5" />
               </div>
-            </div>
-
-            {/* Category Pills */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase tracking-wider text-[#77736C] font-semibold mr-2">
-                PROPERTY TYPE:
-              </span>
-              {categories.map((cat) => {
-                const isSelected = categoryFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setCategoryFilter(cat)}
-                    className={`px-3 py-1.5 text-[11px] font-sans-arch uppercase tracking-wider transition-colors cursor-pointer border ${
-                      isSelected
-                        ? 'bg-[#C59B4E] text-[#14263D] border-[#C59B4E] font-semibold'
-                        : 'bg-white text-[#77736C] border-[#D9D2C6] hover:text-[#14263D] hover:border-[#77736C]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
             </div>
           </div>
         </AnimatedSection>
@@ -138,7 +114,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </p>
             <button
               onClick={() => {
-                setStatusFilter('All');
                 setCategoryFilter('All');
                 setSearchQuery('');
               }}
@@ -162,7 +137,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     <div className="relative aspect-[16/11] overflow-hidden bg-[#14263D]">
                       <img
                         src={project.image}
-                        alt={project.name}
+                        alt={`${project.name} – ${project.category} at ${project.location}`}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       />
                       {/* Status Badge */}

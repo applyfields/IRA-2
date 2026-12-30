@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Positioning Narrative */}
           <p className="font-sans-arch text-[#1A1F26] text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-8">
-            IRA Promoters stands apart by putting trust, transparency, and legal verification before every property recommendation. We focus on carefully selected, Vaastu-compliant open plots, residential layouts, and flats in strategic high-growth corridors.
+            IRA Promoters stands apart by putting trust, transparency, and legal verification before every property recommendation. We focus on carefully selected, Vaastu-compliant open plots, residential layouts, and flats across Visakhapatnam (Vizag), Vizianagaram, and Srikakulam.
           </p>
 
           {/* Primary Action Buttons - Curved edges & Dark Green WhatsApp */}
