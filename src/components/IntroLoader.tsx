@@ -25,9 +25,9 @@ const DOORWAY = '336,479 394,531 394,604 277,604 277,526';
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 export const IntroLoader: React.FC = () => {
-  const [done, setDone] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [done, setDone] = useState(false);
   const [skipped, setSkipped] = useState(false);
-  const [locked, setLocked] = useState(!done);
+  const [locked, setLocked] = useState(true);
 
   useEffect(() => {
     if (!locked) return;
@@ -47,7 +47,7 @@ export const IntroLoader: React.FC = () => {
         setLocked(false);
         setSkipped(true);
       }}
-      onAnimationStart={(e) => e.animationName === 'intro-zoom' && setLocked(false)}
+      onAnimationStart={(e) => ['intro-zoom', 'intro-skip'].includes(e.animationName) && setLocked(false)}
       onAnimationEnd={(e) => ['intro-zoom', 'intro-skip'].includes(e.animationName) && setDone(true)}
     >
       <svg viewBox="166 140 686 620" className="intro-logo" fillRule="evenodd">

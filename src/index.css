@@ -163,3 +163,25 @@
 @keyframes intro-line {
   from { transform: scaleX(0); }
 }
+@keyframes intro-appear {
+  from { opacity: 0; }
+}
+
+/* Reduced motion (e.g. Windows "Animation effects" off): fade the logo in and out, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .intro:not(.intro-skipped) {
+    animation: intro-skip 0.5s ease-out 2.6s forwards;
+  }
+  .intro-camera,
+  .intro-door {
+    animation: none;
+  }
+  .intro-draw,
+  .intro-pop,
+  .intro-rise,
+  .intro-drop,
+  .intro-line {
+    stroke-width: 0;
+    animation: intro-appear 0.6s ease-out both;
+  }
+}
